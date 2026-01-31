@@ -1,0 +1,54 @@
+{% extends 'attendance_system/base.html' %}
+{% block content %}
+
+<div class="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+
+    <div class="w-full max-w-3xl bg-white rounded-xl shadow-lg p-8">
+
+        <!-- Heading -->
+        <h2 class="text-3xl font-bold text-indigo-700 mb-6">
+            Attendance Records
+        </h2>
+
+        <!-- Records -->
+        <div class="space-y-4">
+            {% for r in records %}
+            <div class="flex justify-between items-center
+                        bg-gray-50 border border-gray-200
+                        px-5 py-4 rounded-lg
+                        hover:border-indigo-400 transition">
+
+                <!-- Student + Date -->
+                <div>
+                    <p class="text-lg font-semibold text-gray-800">
+                        {{ r.student.name }}
+                    </p>
+                    <p class="text-sm text-teal-600">
+                        {{ r.date }}
+                    </p>
+                </div>
+
+                <!-- Status -->
+                {% if r.present %}
+                <span class="px-4 py-1 rounded-full text-sm font-semibold
+                             bg-teal-100 text-teal-700">
+                    Present
+                </span>
+                {% else %}
+                <span class="px-4 py-1 rounded-full text-sm font-semibold
+                             bg-red-100 text-red-700">
+                    Absent
+                </span>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p class="text-center text-gray-500 italic">
+                No attendance records found.
+            </p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
